@@ -25,8 +25,10 @@ in code, UI copy, docs or conversation, use the terms in [GLOSSARY.md](GLOSSARY.
 - `packages/simulator`: the engine, pure TypeScript with no DOM or React. Modified nodal
   analysis (`mna-system.ts`, `simulation.ts`), elements in `elements/`, the four analyses
   in `analyses.ts`, the circuit file format in `circuit.ts`, examples in `examples.ts`.
-  `wiring.ts` cuts wires where a post lands on them; the editor runs it after every edit,
-  since posts only join at the same point. Tests in `test/` run with `bun test`.
+  `multisim/` writes `.ms14` files: `parts.ts` gives each element its Multisim symbol and
+  SPICE text, and an element without one there is left out of the export. `wiring.ts` cuts
+  wires where a post lands on them; the editor runs it after every edit, since posts only
+  join at the same point. Tests in `test/` run with `bun test`.
 - `packages/components`: shared UI. `src/components/ui/` is shadcn (Base UI);
   `circuit-editor/` is the canvas editor: `editor-controller.ts` owns the document,
   selection and gestures and composes `camera.ts`, `editor-history.ts`,

@@ -37,6 +37,7 @@ import {
   runAppCommand,
 } from "../lib/app-commands";
 import { titleOf } from "../lib/circuit-files";
+import { exportActiveCircuitToMultisim } from "../lib/export-circuit-file";
 import { openExample } from "../lib/open-circuit-file";
 import { ownsWindow } from "../lib/platform";
 import { useAppearanceStore } from "../stores/appearance-store";
@@ -274,6 +275,9 @@ export function FileMenu({
         <MenubarSeparator />
         <AppCommandItem command="import-file" label="Import…" />
         <AppCommandItem command="export-file" label="Export…" />
+        <MenubarItem onClick={() => void exportActiveCircuitToMultisim()}>
+          Export to Multisim…
+        </MenubarItem>
         <MenubarSeparator />
         <MenubarItem variant="destructive" onClick={onDelete}>
           {isDraft ? "Discard draft…" : "Delete circuit…"}

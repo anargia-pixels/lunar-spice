@@ -12,6 +12,7 @@ import { basename, extname, join, resolve, sep } from "node:path";
 import {
   CIRCUIT_EXTENSION,
   freeName,
+  MULTISIM_EXTENSION,
   newestFirst,
   OPENABLE_EXTENSIONS,
   type OpenedCircuit,
@@ -128,14 +129,21 @@ export function registerCircuitsFolder() {
   handle("circuits:export-dialog", async (event, name, text) => {
     const window = BrowserWindow.fromWebContents(event.sender);
 
-    // Both write the same text, in Falstad's format; `.txt` is what Falstad's exports use.
+    // A circuit is Falstad's text under either name; `.txt` is what Falstad's exports use.
     const options = {
       title: "Export circuit",
       defaultPath: join(app.getPath("documents"), name),
-      filters: [
-        { name: "Circuit", extensions: [CIRCUIT_EXTENSION.slice(1)] },
-        { name: "Falstad text", extensions: ["txt"] },
-      ],
+      filters: name.endsWith(MULTISIM_EXTENSION)
+        ? [
+            {
+              name: "Multisim 14 design",
+              extensions: [MULTISIM_EXTENSION.slice(1)],
+            },
+          ]
+        : [
+            { name: "Circuit", extensions: [CIRCUIT_EXTENSION.slice(1)] },
+            { name: "Falstad text", extensions: ["txt"] },
+          ],
     };
 
     const result = window

@@ -1,5 +1,8 @@
 export const CIRCUIT_EXTENSION = ".circuit";
 
+/** The extension of Multisim 14 designs, which Lunar Spice writes but does not open. */
+export const MULTISIM_EXTENSION = ".ms14";
+
 /** Extensions the open dialogs accept: saved circuits and Falstad's text exports. */
 export const OPENABLE_EXTENSIONS = [CIRCUIT_EXTENSION, ".txt"] as const;
 
@@ -51,9 +54,12 @@ export function freeName(title: string, isTaken: (name: string) => boolean) {
   return name;
 }
 
-/** The name a circuit exports under: `<title>.circuit`, made safe for a file name. */
-export function exportName(title: string) {
-  return `${toFileTitle(title)}${CIRCUIT_EXTENSION}`;
+/** The name a circuit exports under, such as `<title>.circuit`, safe for a file name. */
+export function exportName(
+  title: string,
+  extension: typeof CIRCUIT_EXTENSION | typeof MULTISIM_EXTENSION,
+) {
+  return `${toFileTitle(title)}${extension}`;
 }
 
 /**

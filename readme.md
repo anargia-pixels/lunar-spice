@@ -92,6 +92,11 @@ Import… opens a `.circuit` file or a Falstad export (`.txt`) as a draft; compo
 Spice lacks are left out with a warning. File › Export… writes the open circuit to a file
 (a download on the web), so circuits move between browsers and the desktop app.
 
+File › Export to Multisim… writes a Multisim 14 design (`.ms14`) with the schematic and
+its SPICE models. It carries wires, ground, resistors, capacitors, inductors, voltage
+sources, net labels, BJTs, MOSFETs, JFETs and op-amps; other components are left out with
+a warning. Lunar Spice does not open `.ms14` files.
+
 ## Keyboard
 
 Moving, zooming, rotating and flipping follow Inkscape. Press `?` in the app for the full
